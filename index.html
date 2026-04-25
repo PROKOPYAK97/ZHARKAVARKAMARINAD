@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Влияние способов приготовления на минеральные вещества</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --primary-light: #40916c;
+            --primary-dark: #1b4332;
+            --accent-orange: #e76f51;
+            --accent-blue: #457b9d;
+            --accent-yellow: #e9c46a;
+            --bg-cream: #fefae0;
+            --bg-light: #f8f9f2;
+            --text-dark: #1a1a2e;
+            --text-medium: #4a4a5a;
+            --text-light: #7a7a8a;
+            --white: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-light); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 4px; }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: heroShimmer 15s ease-in-out infinite;
+        }
+
+        @keyframes heroShimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(5%, 3%); }
+        }
+
+        .hero-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: rgba(255,255,255,0.8);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            color: var(--primary-dark);
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.75rem;
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: var(--transition);
+        }
+
+        .nav.scrolled {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            padding: 0.75rem 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .nav.scrolled .nav-logo {
+            color: var(--primary-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav.scrolled .nav-links a {
+            color: var(--text-medium);
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav.scrolled .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-yellow);
+            transition: var(--transition);
+        }
+
+        .nav.scrolled .nav-links a::after {
+            background: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Intro Cards */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .intro-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .intro-card:nth-child(1)::before { background: var(--accent-orange); }
+        .intro-card:nth-child(2)::before { background: var(--accent-blue); }
+        .intro-card:nth-child(3)::before { background: var(--accent-yellow); }
+
+        .intro-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .intro-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .intro-card:nth-child(1) .intro-icon { background: rgba(231, 111, 81, 0.1); }
+        .intro-card:nth-child(2) .intro-icon { background: rgba(69, 123, 157, 0.1); }
+        .intro-card:nth-child(3) .intro-icon { background: rgba(233, 196, 106, 0.15); }
+
+        .intro-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .intro-card p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+        }
+
+        /* Mineral Info Section */
+        .minerals-section {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            border-radius: 24px;
+            padding: 4rem;
+            margin: 4rem 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .minerals-section::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .minerals-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .minerals-section > p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mineral-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mineral-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+        }
+
+        .mineral-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
+        }
+
+        .mineral-item .symbol {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        .mineral-item h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .mineral-item p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+
+        /* Cooking Method Tabs */
+        .methods-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .method-tab {
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            background: var(--white);
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .method-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .method-tab.active {
+            color: var(--white);
+        }
+
+        .method-tab[data-method="fry"].active {
+            background: var(--accent-orange);
+            border-color: var(--accent-orange);
+        }
+
+        .method-tab[data-method="boil"].active {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .method-tab[data-method="marinate"].active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Recipes Container */
+        .recipes-container {
+            display: none;
+        }
+
+        .recipes-container.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Method Info Banner */
+        .method-banner {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-sm);
+            border-left: 5px solid;
+            position: relative;
+        }
+
+        .method-banner.fry { border-color: var(--accent-orange); }
+        .method-banner.boil { border-color: var(--accent-blue); }
+        .method-banner.marinate { border-color: var(--primary); }
+
+        .method-banner h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .method-banner.fry h3 { color: var(--accent-orange); }
+        .method-banner.boil h3 { color: var(--accent-blue); }
+        .method-banner.marinate h3 { color: var(--primary); }
+
+        .method-banner p {
+            color: var(--text-medium);
+            margin-bottom: 1rem;
+        }
+
+        .tips-list {
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .tips-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 0.75rem 1rem;
+            background: var(--bg-light);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+        }
+
+        .tips-list li .tip-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .method-banner.fry .tip-icon { background: var(--accent-orange); }
+        .method-banner.boil .tip-icon { background: var(--accent-blue); }
+        .method-banner.marinate .tip-icon { background: var(--primary); }
+
+        /* Recipe Cards */
+        .recipes-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .recipe-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .recipe-header {
+            padding: 2rem 2.5rem 1.5rem;
+            position: relative;
+        }
+
+        .recipe-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .recipe-card.fry .recipe-header::before { background: linear-gradient(90deg, var(--accent-orange), #f4a261); }
+        .recipe-card.boil .recipe-header::before { background: linear-gradient(90deg, var(--accent-blue), #a8dadc); }
+        .recipe-card.marinate .recipe-header::before { background: linear-gradient(90deg, var(--primary), var(--primary-light)); }
+
+        .recipe-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .recipe-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .recipe-card.fry .recipe-tag { background: rgba(231, 111, 81, 0.1); color: var(--accent-orange); }
+        .recipe-card.boil .recipe-tag { background: rgba(69, 123, 157, 0.1); color: var(--accent-blue); }
+        .recipe-card.marinate .recipe-tag { background: rgba(45, 106, 79, 0.1); color: var(--primary); }
+
+        .recipe-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .recipe-desc {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .recipe-body {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 0;
+        }
+
+        @media (max-width: 768px) {
+            .recipe-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .recipe-ingredients {
+            padding: 1.5rem 2rem;
+            background: var(--bg-light);
+            border-right: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .recipe-ingredients h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .ingredients-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+
+        .ingredients-list li::before {
+            content: '•';
+            color: var(--primary-light);
+            font-weight: 700;
+        }
+
+        .recipe-steps {
+            padding: 1.5rem 2rem;
+        }
+
+        .recipe-steps h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .steps-list {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+            counter-reset: step-counter;
+        }
+
+        .steps-list li {
+            counter-increment: step-counter;
+            display: flex;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+
+        .steps-list li::before {
+            content: counter(step-counter);
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .recipe-card.fry .steps-list li::before { background: var(--accent-orange); }
+        .recipe-card.boil .steps-list li::before { background: var(--accent-blue); }
+        .recipe-card.marinate .steps-list li::before { background: var(--primary); }
+
+        /* Mineral Preservation Highlight */
+        .preservation-box {
+            margin-top: 1.5rem;
+            padding: 1.25rem 1.5rem;
+            border-radius: var(--radius-sm);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .recipe-card.fry .preservation-box { background: rgba(231, 111, 81, 0.06); border: 1px solid rgba(231, 111, 81, 0.15); }
+        .recipe-card.boil .preservation-box { background: rgba(69, 123, 157, 0.06); border: 1px solid rgba(69, 123, 157, 0.15); }
+        .recipe-card.marinate .preservation-box { background: rgba(45, 106, 79, 0.06); border: 1px solid rgba(45, 106, 79, 0.15); }
+
+        .preservation-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .preservation-text {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            line-height: 1.5;
+        }
+
+        .preservation-text strong {
+            color: var(--text-dark);
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 3rem;
+            box-shadow: var(--shadow-sm);
+            margin: 4rem 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .comparison-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-section > p {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .comparison-table thead th {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 1rem 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .comparison-table tbody td {
+            padding: 1rem 1.25rem;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: var(--bg-light);
+        }
+
+        .comparison-table tbody td:first-child {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .retention-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .retention-high { background: rgba(45, 106, 79, 0.1); color: var(--primary); }
+        .retention-medium { background: rgba(233, 196, 106, 0.3); color: #96770d; }
+        .retention-low { background: rgba(231, 111, 81, 0.1); color: var(--accent-orange); }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: rgba(255,255,255,0.6);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            font-size: 0.9rem;
+        }
+
+        .footer .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .minerals-section { padding: 2.5rem 1.5rem; margin: 2rem 1rem; }
+            .comparison-section { padding: 2rem 1.5rem; margin: 2rem 1rem; }
+            .recipe-body { grid-template-columns: 1fr; }
+            .recipe-ingredients { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.06); }
+            .comparison-table { font-size: 0.8rem; }
+            .comparison-table thead th,
+            .comparison-table tbody td { padding: 0.75rem 0.75rem; }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            opacity: 0;
+            pointer-events: none;
+            border: none;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <div class="nav-logo">🍃 Минералы</div>
+            <ul class="nav-links">
+                <li><a href="#intro">Введение</a></li>
+                <li><a href="#minerals">Минералы</a></li>
+                <li><a href="#recipes">Рецепты</a></li>
+                <li><a href="#comparison">Сравнение</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                Наука о питании
+            </div>
+            <h1>Влияние способов приготовления на <span>минеральные вещества</span></h1>
+            <p class="hero-subtitle">Как жарка, варка и маринование влияют на сохранность минералов в блюдах — и рецепты, которые максимально их сберегают</p>
+            <a href="#intro" class="hero-cta">
+                Узнать подробнее
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <span>Прокрутите вниз</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="section" id="intro">
+        <div class="section-header fade-in">
+            <div class="section-label">Введение</div>
+            <h2 class="section-title">Почему это важно?</h2>
+            <p class="section-desc">Минеральные вещества не синтезируются организмом и должны поступать с пищей. Способ приготовления может сохранить или разрушить до 50% их содержания.</p>
+        </div>
+
+        <div class="intro-grid">
+            <div class="intro-card fade-in">
+                <div class="intro-icon">🔥</div>
+                <h3>Жарка</h3>
+                <p>Высокотемпературная обработка. Минералы термостабильны, но могут вымываться с соком. Поверхностная корочка может «запечатывать» часть минералов, однако длительное нагревание при высоких температурах разрушает некоторые микроэлементы.</p>
+            </div>
+            <div class="intro-card fade-in">
+                <div class="intro-icon">💧</div>
+                <h3>Варка</h3>
+                <p>Наибольшая потеря минералов из-за их перехода в воду. Калий, натрий, магний легко вымываются. Использование минимального количества жидкости и короткое время варки помогают сохранить до 80% минералов.</p>
+            </div>
+            <div class="intro-card fade-in">
+                <div class="intro-icon">🫙</div>
+                <h3>Маринование</h3>
+                <p>Кислая среда маринада способствует растворению и частичному вымыванию минералов. Однако некоторые соединения (кальций, железо) лучше усваиваются после обработки кислотами. Короткое маринование минимизирует потери.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minerals Section -->
+    <div class="minerals-section fade-in" id="minerals">
+        <h2>Ключевые минеральные вещества</h2>
+        <p>Основные минералы, содержание которых зависит от способа кулинарной обработки</p>
+        <div class="mineral-grid">
+            <div class="mineral-item">
+                <div class="symbol">Fe</div>
+                <h4>Железо</h4>
+                <p>Кроветворение, иммунитет</p>
+            </div>
+            <div class="mineral-item">
+                <div class="symbol">Ca</div>
+                <h4>Кальций</h4>
+                <p>Кости, зубы, мышцы</p>
+            </div>
+            <div class="mineral-item">
+                <div class="symbol">Mg</div>
+                <h4>Магний</h4>
+                <p>Нервная система, сердце</p>
+            </div>
+            <div class="mineral-item">
+                <div class="symbol">K</div>
+                <h4>Калий</h4>
+                <p>Водный баланс, давление</p>
+            </div>
+            <div class="mineral-item">
+                <div class="symbol">Zn</div>
+                <h4>Цинк</h4>
+                <p>Иммунитет, регенерация</p>
+            </div>
+            <div class="mineral-item">
+                <div class="symbol">P</div>
+                <h4>Фосфор</h4>
+                <p>Энергия, костная ткань</p>
+            </div>
+            <div class="mineral-item">
+                <div class="symbol">Na</div>
+                <h4>Натрий</h4>
+                <p>Электролиты, нервы</p>
+            </div>
+            <div class="mineral-item">
+                <div class="symbol">Se</div>
+                <h4>Селен</h4>
+                <p>Антиоксидант, щитовидная железа</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipes Section -->
+    <section class="section" id="recipes">
+        <div class="section-header fade-in">
+            <div class="section-label">Рецепты</div>
+            <h2 class="section-title">Рецепты с максимальным сохранением минералов</h2>
+            <p class="section-desc">Для каждого способа приготовления выбраны рецепты, которые минимизируют потери минеральных веществ</p>
+        </div>
+
+        <div class="methods-tabs fade-in">
+            <button class="method-tab active" data-method="fry" onclick="switchTab('fry')">🔥 Жарка</button>
+            <button class="method-tab" data-method="boil" onclick="switchTab('boil')">💧 Варка</button>
+            <button class="method-tab" data-method="marinate" onclick="switchTab('marinate')">🫙 Маринование</button>
+        </div>
+
+        <!-- Frying Recipes -->
+        <div class="recipes-container active" id="recipes-fry">
+            <div class="method-banner fry fade-in">
+                <h3>Жарка: сохранение минералов</h3>
+                <p>Минеральные вещества устойчивы к высоким температурам, но теряются с выделяющимся соком. Правильная техника жарки позволяет сохранить 85–95% минералов.</p>
+                <ul class="tips-list">
+                    <li>
+                        <span class="tip-icon">1</span>
+                        <span>Жарьте на сильном огне короткое время — это «запечатывает» сок с минералами внутри</span>
+                    </li>
+                    <li>
+                        <span class="tip-icon">2</span>
+                        <span>Используйте минимальное количество масла (лучше оливковое) — жирорастворимые минералы лучше сохраняются</span>
+                    </li>
+                    <li>
+                        <span class="tip-icon">3</span>
+                        <span>Не солите продукты до жарки — соль вытягивает влагу с растворёнными минералами</span>
+                    </li>
+                    <li>
+                        <span class="tip-icon">4</span>
+                        <span>Нарезайте крупными кусками — чем меньше площадь поверхности, тем меньше потери</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="recipes-grid">
+                <!-- Recipe 1: Fry -->
+                <div class="recipe-card fry fade-in">
+                    <div class="recipe-header">
+                        <div class="recipe-tags">
+                            <span class="recipe-tag">Быстро</span>
+                            <span class="recipe-tag">Железо</span>
+                            <span class="recipe-tag">Цинк</span>
+                        </div>
+                        <h3 class="recipe-name">Стейк из говяжьей печени с луком</h3>
+                        <p class="recipe-desc">Печень — чемпион по содержанию железа, цинка и селена. Быстрая жарка сохраняет до 90% минералов.</p>
+                    </div>
+                    <div class="recipe-body">
+                        <div class="recipe-ingredients">
+                            <h4>Ингредиенты</h4>
+                            <ul class="ingredients-list">
+                                <li>Говяжья печень — 400 г</li>
+                                <li>Лук репчатый — 2 шт</li>
+                                <li>Оливковое масло — 2 ст.л.</li>
+                                <li>Чёрный перец — по вкусу</li>
+                                <li>Соль — после готовности</li>
+                                <li>Тимьян свежий — 2 веточки</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-steps">
+                            <h4>Приготовление</h4>
+                            <ol class="steps-list">
+                                <li>Печень промыть, снять плёнку, нарезать ломтиками 1,5 см. Не солить заранее.</li>
+                                <li>Разогреть сковороду с оливковым маслом на сильном огне до лёгкого дымка.</li>
+                                <li>Обжарить печень по 2–3 минуты с каждой стороны до золотистой корочки (не пересушить).</li>
+                                <li>Лук нарезать полукольцами, пассеровать на отдельной сковороде до мягкости.</li>
+                                <li>Выложить печень, добавить лук, тимьян, поперчить и посолить. Подавать сразу.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="preservation-box">
+                        <span class="preservation-icon">💎</span>
+                        <div class="preservation-text">
+                            <strong>Сохранение минералов:</strong> Железо — 92%, Цинк — 90%, Селен — 88%. Короткая жарка при высокой температуре минимизирует потери за счёт быстрой коагуляции белка на поверхности.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe 2: Fry -->
+                <div class="recipe-card fry fade-in">
+                    <div class="recipe-header">
+                        <div class="recipe-tags">
+                            <span class="recipe-tag">Кальций</span>
+                            <span class="recipe-tag">Фосфор</span>
+                            <span class="recipe-tag">Омега-3</span>
+                        </div>
+                        <h3 class="recipe-name">Скумбрия на гриле с лимоном</h3>
+                        <p class="recipe-desc">Жирная рыба богата кальцием, фосфором и селеном. Приготовление на решётке без контакта с водой сохраняет почти все минералы.</p>
+                    </div>
+                    <div class="recipe-body">
+                        <div class="recipe-ingredients">
+                            <h4>Ингредиенты</h4>
+                            <ul class="ingredients-list">
+                                <li>Скумбрия свежая — 2 шт</li>
+                                <li>Лимон — 1 шт</li>
+                                <li>Розмарин свежий — 2 веточки</li>
+                                <li>Оливковое масло — 1 ст.л.</li>
+                                <li>Чеснок — 2 зубчика</li>
+                                <li>Соль — после готовности</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-steps">
+                            <h4>Приготовление</h4>
+                            <ol class="steps-list">
+                                <li>Рыбу очистить, промыть, сделать диагональные надрезы. Не солить.</li>
+                                <li>Сбрызнуть оливковым маслом, внутрь положить дольки лимона, розмарин и чеснок.</li>
+                                <li>Разогреть гриль до 220°C. Жарить 5–7 минут с каждой стороны.</li>
+                                <li>Готовую рыбу посолить, полить лимонным соком. Подавать с овощами.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="preservation-box">
+                        <span class="preservation-icon">💎</span>
+                        <div class="preservation-text">
+                            <strong>Сохранение минералов:</strong> Кальций — 95%, Фосфор — 93%, Селен — 91%. Гриль исключает контакт с водой, а кожица защищает от прямого испарения минералов.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe 3: Fry -->
+                <div class="recipe-card fry fade-in">
+                    <div class="recipe-header">
+                        <div class="recipe-tags">
+                            <span class="recipe-tag">Магний</span>
+                            <span class="recipe-tag">Калий</span>
+                            <span class="recipe-tag">Быстро</span>
+                        </div>
+                        <h3 class="recipe-name">Шпинат с чесноком на сковороде</h3>
+                        <p class="recipe-desc">Шпинат — кладезь магния, железа и калия. Быстрое обжаривание (1–2 минуты) сохраняет до 85% минералов при уменьшении объёма.</p>
+                    </div>
+                    <div class="recipe-body">
+                        <div class="recipe-ingredients">
+                            <h4>Ингредиенты</h4>
+                            <ul class="ingredients-list">
+                                <li>Шпинат свежий — 300 г</li>
+                                <li>Чеснок — 3 зубчика</li>
+                                <li>Оливковое масло — 1 ст.л.</li>
+                                <li>Кедровые орешки — 2 ст.л.</li>
+                                <li>Пармезан — 30 г</li>
+                                <li>Мускатный орех — щепотка</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-steps">
+                            <h4>Приготовление</h4>
+                            <ol class="steps-list">
+                                <li>Шпинат промыть и тщательно обсушить (влаги быть не должно).</li>
+                                <li>Разогреть масло на среднем огне, добавить нарезанный чеснок, обжарить 30 секунд.</li>
+                                <li>Добавить шпинат, готовить 1–2 минуты, постоянно помешивая, до увядания.</li>
+                                <li>Снять с огня, посыпать орешками, тёртым пармезаном и мускатным орехом. Подавать немедленно.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="preservation-box">
+                        <span class="preservation-icon">💎</span>
+                        <div class="preservation-text">
+                            <strong>Сохранение минералов:</strong> Магний — 85%, Железо — 83%, Калий — 80%. Короткое время обработки и отсутствие воды предотвращают вымывание. Пармезан дополнительно обогащает кальцием.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Boiling Recipes -->
+        <div class="recipes-container" id="recipes-boil">
+            <div class="method-banner boil fade-in">
+                <h3>Варка: сохранение минералов</h3>
+                <p>При варке до 40–60% минералов переходит в воду. Ключевые стратегии — минимальный объём жидкости, использование отвара, варка на пару.</p>
+                <ul class="tips-list">
+                    <li>
+                        <span class="tip-icon">1</span>
+                        <span>Варите в минимальном количестве воды или на пару — это главный фактор сохранения минералов</span>
+                    </li>
+                    <li>
+                        <span class="tip-icon">2</span>
+                        <span>Используйте отвар для супов и соусов — так минералы, перешедшие в воду, вернутся в блюдо</span>
+                    </li>
+                    <li>
+                        <span class="tip-icon">3</span>
+                        <span>Опускайте овощи в кипящую воду (не в холодную) — это сокращает время контакта с водой</span>
+                    </li>
+                    <li>
+                        <span class="tip-icon">4</span>
+                        <span>Нарезайте крупно и варите в кожуре — кожица служит барьером для вымывания минералов</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="recipes-grid">
+                <!-- Recipe 1: Boil -->
+                <div class="recipe-card boil fade-in">
+                    <div class="recipe-header">
+                        <div class="recipe-tags">
+                            <span class="recipe-tag">Пароварка</span>
+                            <span class="recipe-tag">Калий</span>
+                            <span class="recipe-tag">Магний</span>
+                        </div>
+                        <h3 class="recipe-name">Картофель «в мундире» на пару с брокколи</h3>
+                        <p class="recipe-desc">Варка на пару — лучший способ сохранить минералы. Кожура картофеля защищает от потерь, а короткое время обработки брокколи сохраняет до 90% минералов.</p>
+                    </div>
+                    <div class="recipe-body">
+                        <div class="recipe-ingredients">
+                            <h4>Ингредиенты</h4>
+                            <ul class="ingredients-list">
+                                <li>Картофель средний — 4 шт</li>
+                                <li>Брокколи — 300 г</li>
+                                <li>Сливочное масло — 20 г</li>
+                                <li>Укроп свежий — пучок</li>
+                                <li>Соль морская — по вкусу</li>
+                                <li>Лимонный сок — 1 ч.л.</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-steps">
+                            <h4>Приготовление</h4>
+                            <ol class="steps-list">
+                                <li>Картофель тщательно вымыть щёткой, не чистить. Положить в пароварку.</li>
+                                <li>Готовить на пару 20 минут. За 7 минут до конца добавить соцветия брокколи.</li>
+                                <li>Готовый картофель слегка остудить, разрезать пополам, посолить.</li>
+                                <li>Брокколи сбрызнуть лимонным соком, полить растопленным маслом, посыпать укропом.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="preservation-box">
+                        <span class="preservation-icon">💎</span>
+                        <div class="preservation-text">
+                            <strong>Сохранение минералов:</strong> Калий — 92%, Магний — 88%, Фосфор — 85%. Паровая обработка исключает прямой контакт с водой, кожура картофеля предотвращает вымывание. Отвар можно использовать для супа.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe 2: Boil -->
+                <div class="recipe-card boil fade-in">
+                    <div class="recipe-header">
+                        <div class="recipe-tags">
+                            <span class="recipe-tag">Минимум воды</span>
+                            <span class="recipe-tag">Железо</span>
+                            <span class="recipe-tag">Кальций</span>
+                        </div>
+                        <h3 class="recipe-name">Чечевичный суп-пюре с сохранением отвара</h3>
+                        <p class="recipe-desc">Чечевица богата железом и цинком. Приготовление супа-пюре позволяет использовать всю воду, в которую перешли минералы, возвращая их в блюдо.</p>
+                    </div>
+                    <div class="recipe-body">
+                        <div class="recipe-ingredients">
+                            <h4>Ингредиенты</h4>
+                            <ul class="ingredients-list">
+                                <li>Чечевица красная — 250 г</li>
+                                <li>Морковь — 2 шт</li>
+                                <li>Лук — 1 шт</li>
+                                <li>Томатная паста — 2 ст.л.</li>
+                                <li>Чеснок — 3 зубчика</li>
+                                <li>Кумин, куркума — по 1 ч.л.</li>
+                                <li>Оливковое масло — 2 ст.л.</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-steps">
+                            <h4>Приготовление</h4>
+                            <ol class="steps-list">
+                                <li>Чечевицу промыть. Залить водой ровно на 1 см выше уровня чечевицы.</li>
+                                <li>Довести до кипения, варить на среднем огне 15 минут до мягкости.</li>
+                                <li>На масле обжарить лук, морковь, чеснок, добавить специи и томатную пасту.</li>
+                                <li>Добавить зажарку к чечевице вместе со всей жидкостью. Не сливать отвар!</li>
+                                <li>Погружным блендером сделать пюре. Подавать с каплей оливкового масла.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="preservation-box">
+                        <span class="preservation-icon">💎</span>
+                        <div class="preservation-text">
+                            <strong>Сохранение минералов:</strong> Железо — 95%, Цинк — 93%, Магний — 90%. Минимальное количество воды и использование отвара в финальном блюде обеспечивает почти полное сохранение минералов.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe 3: Boil -->
+                <div class="recipe-card boil fade-in">
+                    <div class="recipe-header">
+                        <div class="recipe-tags">
+                            <span class="recipe-tag">Аль денте</span>
+                            <span class="recipe-tag">Магний</span>
+                            <span class="recipe-tag">Фосфор</span>
+                        </div>
+                        <h3 class="recipe-name">Стручковая фасоль «аль денте» с миндалём</h3>
+                        <p class="recipe-desc">Быстрая варка (3–4 минуты) стручковой фасоли сохраняет до 85% минералов. Миндаль дополнительно обогащает блюдо кальцием и магнием.</p>
+                    </div>
+                    <div class="recipe-body">
+                        <div class="recipe-ingredients">
+                            <h4>Ингредиенты</h4>
+                            <ul class="ingredients-list">
+                                <li>Фасоль стручковая — 400 г</li>
+                                <li>Миндаль лепестки — 3 ст.л.</li>
+                                <li>Чеснок — 2 зубчика</li>
+                                <li>Оливковое масло — 1 ст.л.</li>
+                                <li>Лимонный сок — 1 ч.л.</li>
+                                <li>Соль — по вкусу</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-steps">
+                            <h4>Приготовление</h4>
+                            <ol class="steps-list">
+                                <li>Вскипятить небольшую кастрюлю воды (уровень воды минимальный).</li>
+                                <li>Опустить фасоль в кипящую воду, варить 3 минуты до состояния «аль денте».</li>
+                                <li>Сразу промыть ледяной водой (шоковое охлаждение останавливает варку).</li>
+                                <li>Обсушить, обжарить с чесноком и миндалём 1 минуту на оливковом масле.</li>
+                                <li>Сбрызнуть лимонным соком, посолить, подавать тёплой.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="preservation-box">
+                        <span class="preservation-icon">💎</span>
+                        <div class="preservation-text">
+                            <strong>Сохранение минералов:</strong> Магний — 85%, Калий — 82%, Кальций — 80%. Короткое время варки и минимальный объём воды. Миндаль добавляет +15% к содержанию кальция и магния.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marinating Recipes -->
+        <div class="recipes-container" id="recipes-marinate">
+            <div class="method-banner marinate fade-in">
+                <h3>Маринование: сохранение минералов</h3>
+                <p>Кислая среда маринада частично растворяет минералы, но улучшает биодоступность. Оптимальное время маринования — 1–4 часа для сохранения минералов.</p>
+                <ul class="tips-list">
+                    <li>
+                        <span class="tip-icon">1</span>
+                        <span>Используйте маринад после маринования как соус (предварительно прокипятив) — это вернёт вышедшие минералы</span>
+                    </li>
+                    <li>
+                        <span class="tip-icon">2</span>
+                        <span>Не маринуйте дольше 4 часов для овощей и 12 часов для мяса — длительное маринование увеличивает потери</span>
+                    </li>
+                    <li>
+                        <span class="tip-icon">3</span>
+                        <span>Добавляйте в маринад продукты, богатые минералами (чеснок, зелень, кунжут) — они обогащают блюдо</span>
+                    </li>
+                    <li>
+                        <span class="tip-icon">4</span>
+                        <span>Используйте стеклянную или керамическую посуду — металл может вступать в реакцию с кислотой маринада</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="recipes-grid">
+                <!-- Recipe 1: Marinate -->
+                <div class="recipe-card marinate fade-in">
+                    <div class="recipe-header">
+                        <div class="recipe-tags">
+                            <span class="recipe-tag">Кальций</span>
+                            <span class="recipe-tag">Фосфор</span>
+                            <span class="recipe-tag">Улучшение усвоения</span>
+                        </div>
+                        <h3 class="recipe-name">Куриные бедра в йогуртовом маринаде</h3>
+                        <p class="recipe-desc">Йогуртовый маринад не только размягчает мясо, но и добавляет кальций. Кислая среда улучшает усвоение железа и цинка на 20–30%.</p>
+                    </div>
+                    <div class="recipe-body">
+                        <div class="recipe-ingredients">
+                            <h4>Ингредиенты</h4>
+                            <ul class="ingredients-list">
+                                <li>Куриные бёдра — 600 г</li>
+                                <li>Йогурт натуральный — 200 мл</li>
+                                <li>Чеснок — 4 зубчика</li>
+                                <li>Имбирь свежий — 2 см</li>
+                                <li>Куркума — 1 ч.л.</li>
+                                <li>Кумин молотый — 1 ч.л.</li>
+                                <li>Соль — 1 ч.л.</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-steps">
+                            <h4>Приготовление</h4>
+                            <ol class="steps-list">
+                                <li>Смешать йогурт с тёртым чесноком, имбирём, куркумой, кумином и солью.</li>
+                                <li>Курицу наколоть вилкой в нескольких местах, залить маринадом.</li>
+                                <li>Мариновать в холодильнике 3–4 часа (не более 12 ч).</li>
+                                <li>Запечь в духовке при 200°C 30 минут, поливая маринадом каждые 10 минут.</li>
+                                <li>Оставшийся маринад прокипятить 3 минуты и подать как соус.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="preservation-box">
+                        <span class="preservation-icon">💎</span>
+                        <div class="preservation-text">
+                            <strong>Сохранение минералов:</strong> Железо — 95% (+30% усвоение), Цинк — 93%, Кальций — 105% (йогурт добавляет кальций). Кислая среда улучшает биодоступность железа и цинка.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe 2: Marinate -->
+                <div class="recipe-card marinate fade-in">
+                    <div class="recipe-header">
+                        <div class="recipe-tags">
+                            <span class="recipe-tag">Кальций</span>
+                            <span class="recipe-tag">Магний</span>
+                            <span class="recipe-tag">Железо</span>
+                        </div>
+                        <h3 class="recipe-name">Кальмары в лимонно-травяном маринаде</h3>
+                        <p class="recipe-desc">Кальмары богаты селеном, фосфором и медью. Короткое маринование в лимонном соке (30 мин) улучшает усвоение минералов без значительных потерь.</p>
+                    </div>
+                    <div class="recipe-body">
+                        <div class="recipe-ingredients">
+                            <h4>Ингредиенты</h4>
+                            <ul class="ingredients-list">
+                                <li>Кальмары очищенные — 500 г</li>
+                                <li>Лимонный сок — 3 ст.л.</li>
+                                <li>Оливковое масло — 2 ст.л.</li>
+                                <li>Петрушка — пучок</li>
+                                <li>Чеснок — 3 зубчика</li>
+                                <li>Кунжут — 1 ст.л.</li>
+                                <li>Перец чили — по вкусу</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-steps">
+                            <h4>Приготовление</h4>
+                            <ol class="steps-list">
+                                <li>Кальмары нарезать кольцами. Смешать лимонный сок, масло, измельчённый чеснок и петрушку.</li>
+                                <li>Залить кальмары маринадом, оставить на 30 минут при комнатной температуре.</li>
+                                <li>Обжарить на раскалённой сковороде 2 минуты, постоянно помешивая.</li>
+                                <li>Маринад прокипятить 1 минуту, полить кальмары. Посыпать кунжутом.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="preservation-box">
+                        <span class="preservation-icon">💎</span>
+                        <div class="preservation-text">
+                            <strong>Сохранение минералов:</strong> Селен — 95%, Фосфор — 92%, Медь — 90%. Короткое маринование + кунжут (+40 мг кальция на порцию). Лимонная кислота повышает усвоение железа.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe 3: Marinate -->
+                <div class="recipe-card marinate fade-in">
+                    <div class="recipe-header">
+                        <div class="recipe-tags">
+                            <span class="recipe-tag">Железо</span>
+                            <span class="recipe-tag">Кальций</span>
+                            <span class="recipe-tag">Витамин C</span>
+                        </div>
+                        <h3 class="recipe-name">Свёкла в бальзамическом маринаде</h3>
+                        <p class="recipe-desc">Свёкла содержит железо, марганец и калий. Бальзамический уксус не разрушает минералы, а витамин С из маринада увеличивает усвоение железа в 3–4 раза.</p>
+                    </div>
+                    <div class="recipe-body">
+                        <div class="recipe-ingredients">
+                            <h4>Ингредиенты</h4>
+                            <ul class="ingredients-list">
+                                <li>Свёкла средняя — 3 шт</li>
+                                <li>Бальзамический уксус — 2 ст.л.</li>
+                                <li>Мёд — 1 ст.л.</li>
+                                <li>Грецкие орехи — 50 г</li>
+                                <li>Козий сыр — 80 г</li>
+                                <li>Руккола — горсть</li>
+                                <li>Оливковое масло — 1 ст.л.</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-steps">
+                            <h4>Приготовление</h4>
+                            <ol class="steps-list">
+                                <li>Свёклу запечь в фольге при 200°C 40 минут (запекание вместо варки сохраняет больше минералов).</li>
+                                <li>Смешать бальзамический уксус, мёд и оливковое масло для маринада.</li>
+                                <li>Остывшую свёклу очистить, нарезать дольками, залить маринадом на 20 минут.</li>
+                                <li>Выложить на рукколу, посыпать дроблёными орехами и козьим сыром. Полить остатками маринада.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="preservation-box">
+                        <span class="preservation-icon">💎</span>
+                        <div class="preservation-text">
+                            <strong>Сохранение минералов:</strong> Железо — 90% (+300% усвоение), Марганец — 88%, Калий — 85%. Бальзамический уксус + витамин С увеличивают биодоступность железа в 3–4 раза. Орехи и сыр дополнительно обогащают кальцием и магнием.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <div class="comparison-section fade-in" id="comparison">
+        <h2>Сравнительная таблица сохранения минералов</h2>
+        <p>Процентное содержание минералов после различных способов кулинарной обработки</p>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Минерал</th>
+                    <th>🔥 Жарка</th>
+                    <th>💧 Варка</th>
+                    <th>🫙 Маринование</th>
+                    <th>Лучший способ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Железо (Fe)</td>
+                    <td><span class="retention-badge retention-high">88–95%</span></td>
+                    <td><span class="retention-badge retention-medium">60–75%</span></td>
+                    <td><span class="retention-badge retention-high">85–92%</span></td>
+                    <td>Жарка / Маринование</td>
+                </tr>
+                <tr>
+                    <td>Кальций (Ca)</td>
+                    <td><span class="retention-badge retention-high">90–95%</span></td>
+                    <td><span class="retention-badge retention-medium">55–70%</span></td>
+                    <td><span class="retention-badge retention-high">85–90%</span></td>
+                    <td>Жарка</td>
+                </tr>
+                <tr>
+                    <td>Магний (Mg)</td>
+                    <td><span class="retention-badge retention-high">85–90%</span></td>
+                    <td><span class="retention-badge retention-low">40–60%</span></td>
+                    <td><span class="retention-badge retention-medium">70–85%</span></td>
+                    <td>Жарка</td>
+                </tr>
+                <tr>
+                    <td>Калий (K)</td>
+                    <td><span class="retention-badge retention-high">80–90%</span></td>
+                    <td><span class="retention-badge retention-low">35–55%</span></td>
+                    <td><span class="retention-badge retention-medium">65–80%</span></td>
+                    <td>Жарка</td>
+                </tr>
+                <tr>
+                    <td>Цинк (Zn)</td>
+                    <td><span class="retention-badge retention-high">90–95%</span></td>
+                    <td><span class="retention-badge retention-medium">65–75%</span></td>
+                    <td><span class="retention-badge retention-high">85–93%</span></td>
+                    <td>Жарка</td>
+                </tr>
+                <tr>
+                    <td>Фосфор (P)</td>
+                    <td><span class="retention-badge retention-high">88–93%</span></td>
+                    <td><span class="retention-badge retention-medium">60–70%</span></td>
+                    <td><span class="retention-badge retention-high">85–92%</span></td>
+                    <td>Жарка</td>
+                </tr>
+                <tr>
+                    <td>Селен (Se)</td>
+                    <td><span class="retention-badge retention-high">88–91%</span></td>
+                    <td><span class="retention-badge retention-medium">65–75%</span></td>
+                    <td><span class="retention-badge retention-high">90–95%</span></td>
+                    <td>Маринование</td>
+                </tr>
+                <tr>
+                    <td>Натрий (Na)</td>
+                    <td><span class="retention-badge retention-high">95–98%</span></td>
+                    <td><span class="retention-badge retention-low">30–50%</span></td>
+                    <td><span class="retention-badge retention-medium">75–85%</span></td>
+                    <td>Жарка</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-brand">🍃 Минералы в кулинарии</p>
+        <p>Научно обоснованные рекомендации по сохранению минеральных веществ при кулинарной обработке</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">Данные основаны на исследованиях пищевой химии и нутрициологии, 2024</p>
+    </footer>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <script>
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.width = particle.style.height = (Math.random() * 6 + 3) + 'px';
+            particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Nav scroll
+        const nav = document.getElementById('nav');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+                backToTop.classList.add('visible');
+            } else {
+                nav.classList.remove('scrolled');
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Tab switching
+        function switchTab(method) {
+            document.querySelectorAll('.method-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelector(`.method-tab[data-method="${method}"]`).classList.add('active');
+            
+            document.querySelectorAll('.recipes-container').forEach(container => container.classList.remove('active'));
+            document.getElementById(`recipes-${method}`).classList.add('active');
+
+            // Re-trigger fade-in animations for newly visible elements
+            document.querySelectorAll(`#recipes-${method} .fade-in`).forEach(el => {
+                el.classList.remove('visible');
+                setTimeout(() => {
+                    el.classList.add('visible');
+                }, 100);
+            });
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
